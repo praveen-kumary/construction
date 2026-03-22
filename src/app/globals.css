@@ -1,49 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-app: #f9fafb;
+  --bg-card: #ffffff;
+  --bg-muted: #f3f4f6;
+  --bg-element: #e5e7eb;
+  --bg-highlight: #eff6ff;
+  
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  
+  --border-light: #e5e7eb;
+  
+  --accent-color: #2563eb;
+  --accent-hover: #1d4ed8;
+  
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg-app: #111827;
+    --bg-card: #1f2937;
+    --bg-muted: #374151;
+    --bg-element: #4b5563;
+    --bg-highlight: #1e3a8a;
+    
+    --text-primary: #f9fafb;
+    --text-secondary: #e5e7eb;
+    --text-muted: #9ca3af;
+    
+    --border-light: #374151;
+    
+    --accent-color: #3b82f6;
+    --accent-hover: #60a5fa;
   }
 }
 
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
-  margin: 0;
 }
 
 a {
-  color: inherit;
+  color: var(--accent-color);
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+a:hover {
+  text-decoration: underline;
+}
+
+.loading-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: var(--bg-app);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════ */
+/* GLOBAL LAYOUT                      */
+/* ═══════════════════════════════════ */
+.layout-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.global-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.global-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.global-nav a {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.global-nav a:hover {
+  color: var(--accent-color);
+}
+
+.global-footer {
+  padding: 2rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-light);
+  margin-top: auto;
+}
+
+/* ═══════════════════════════════════ */
+/* CLS Prevention: Result Cards       */
+/* ═══════════════════════════════════ */
+.result-card-wrapper {
+  aspect-ratio: 4 / 3;
+  min-height: 200px;
+}
+
+/* ═══════════════════════════════════ */
+/* MOBILE RESPONSIVE LAYOUT           */
+/* ═══════════════════════════════════ */
+@media (max-width: 768px) {
+  .global-header {
+    padding: 0.5rem 1rem;
+  }
+
+  .global-nav {
+    gap: 0.75rem;
+  }
+
+  .global-nav a {
+    font-size: 0.8rem;
+  }
+
+  .global-footer {
+    padding: 1rem;
+    font-size: 0.75rem;
+    padding-bottom: 5rem;
   }
 }

@@ -1,0 +1,115 @@
+/* dashboard.module.css
+   Dashboard header, filter tabs, and calculator grid styles.
+   Dependencies: CalculatorCard and dashboard page. */
+
+.page {
+  padding-bottom: var(--sp-6);
+}
+
+.pageHeader {
+  padding: var(--sp-6) var(--sp-6) var(--sp-4);
+  border-bottom: 0.5px solid var(--border);
+}
+
+.pageTitle {
+  font-size: var(--t-20);
+  font-weight: var(--weight-semi);
+  letter-spacing: -0.02em;
+}
+
+.pageSubtitle {
+  font-size: var(--t-13);
+  color: var(--text-2);
+  margin-top: var(--sp-1);
+}
+
+.filterTabs {
+  display: flex;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-6);
+  overflow-x: auto;
+  border-bottom: 0.5px solid var(--border);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.filterTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.filterTab {
+  height: 26px;
+  padding: 0 var(--sp-3);
+  white-space: nowrap;
+  background: transparent;
+  border: 0.5px solid var(--border);
+  border-radius: var(--r-xs);
+  font-size: var(--t-12);
+  font-weight: var(--weight-medium);
+  color: var(--text-2);
+  flex-shrink: 0;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.filterTab:hover {
+  background: var(--bg-hover);
+  color: var(--text-1);
+}
+
+.filterTabActive {
+  background: var(--accent-10);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: var(--accent);
+}
+
+.gridWrap {
+  margin: var(--sp-4) var(--sp-6);
+  border: 0.5px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--border);
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
+  gap: 1px;
+}
+
+.emptyState {
+  padding: var(--sp-10);
+  text-align: center;
+  color: var(--text-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+@media (max-width: 767px) {
+  .pageHeader,
+  .filterTabs {
+    padding-left: var(--sp-4);
+    padding-right: var(--sp-4);
+  }
+
+  .gridWrap {
+    margin: 0 var(--sp-3) var(--sp-4);
+  }
+
+  .cardGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 379px) {
+  .cardGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1440px) {
+  .cardGrid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}

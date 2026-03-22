@@ -1,0 +1,31 @@
+/* responsive.css
+   Responsive behavior for shell, dashboard, and calculator layouts.
+   Dependencies: class names emitted by layout, sidebar, topbar, dashboard, calculator components. */
+
+@media (max-width: 1023px) {
+  .tabletCollapse {
+    margin-left: 52px !important;
+  }
+
+  .tabletSidebar {
+    width: 52px !important;
+  }
+
+  .tabletSidebarHover:hover {
+    width: 240px !important;
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.4);
+    z-index: 250;
+  }
+}
+
+@media (max-width: 767px) {
+  .mobileContentPad {
+    padding-bottom: 64px !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .desktopWide {
+    max-width: 1200px;
+  }
+}

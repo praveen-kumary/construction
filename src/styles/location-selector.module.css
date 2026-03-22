@@ -1,0 +1,75 @@
+/* location-selector.module.css
+   Market selector button and dropdown styles.
+   Dependencies: LocationSelector.tsx. */
+
+.wrapper {
+  position: relative;
+}
+
+.trigger {
+  height: 28px;
+  padding: 0 var(--sp-2);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  background: var(--bg-input);
+  border: 0.5px solid var(--border);
+  border-radius: var(--r-sm);
+  font-size: var(--t-12);
+  color: var(--text-2);
+  min-height: 28px;
+}
+
+.trigger:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.flag {
+  font-size: 14px;
+}
+
+.marketName {
+  white-space: nowrap;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 220px;
+  background: var(--bg-panel);
+  border: 0.5px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  z-index: 500;
+  animation: dropIn 120ms ease;
+}
+
+.option {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  background: transparent;
+  color: var(--text-2);
+  border-bottom: 0.5px solid var(--border);
+  text-align: left;
+}
+
+.option:last-child {
+  border-bottom: none;
+}
+
+.option:hover,
+.active {
+  background: var(--bg-hover);
+  color: var(--text-1);
+}
+
+.check {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: var(--t-12);
+}

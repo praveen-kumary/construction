@@ -1,0 +1,63 @@
+/* layout.module.css
+   App shell layout for sidebar, topbar, content, and mobile overlay.
+   Dependencies: globals.css tokens and responsive.css breakpoints. */
+
+.shell {
+  display: flex;
+  min-height: 100dvh;
+}
+
+.mainWrap {
+  flex: 1;
+  min-width: 0;
+  margin-left: 240px;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.contentInner {
+  min-height: calc(100dvh - 52px);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+  z-index: 299;
+}
+
+.overlayVisible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 1023px) {
+  .mainWrap {
+    margin-left: 52px;
+  }
+}
+
+@media (max-width: 767px) {
+  .mainWrap {
+    margin-left: 0;
+  }
+
+  .content {
+    padding-bottom: 64px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .mainWrap {
+    margin-left: 260px;
+  }
+}

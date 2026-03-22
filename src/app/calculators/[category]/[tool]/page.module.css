@@ -1,0 +1,343 @@
+/**
+ * Calculator Page Styles — Fully Responsive
+ * ──────────────────────────────────────────
+ * What: Complete styles for the SEO-enhanced calculator page template.
+ * Breakpoints: Desktop (>1024), Tablet (768-1024), Mobile (<768)
+ * SEO Impact: HIGH (content visibility, mobile UX → Core Web Vitals)
+ */
+
+/* ════════════════════════════════════════ */
+/* PAGE WRAPPER                            */
+/* ════════════════════════════════════════ */
+.pageWrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 2rem 4rem;
+}
+
+/* ════════════════════════════════════════ */
+/* BREADCRUMB                              */
+/* ════════════════════════════════════════ */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumb a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.sep {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+/* ════════════════════════════════════════ */
+/* H1                                      */
+/* ════════════════════════════════════════ */
+.pageH1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 2rem 0;
+  line-height: 1.3;
+}
+
+/* ════════════════════════════════════════ */
+/* CALCULATOR SECTION                      */
+/* ════════════════════════════════════════ */
+.calcSection {
+  margin-bottom: 3rem;
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-muted);
+}
+
+/* ════════════════════════════════════════ */
+/* CONTENT BLOCKS                          */
+/* ════════════════════════════════════════ */
+.contentBlock {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.contentBlock:last-child {
+  border-bottom: none;
+}
+
+.contentBlock h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 1rem 0;
+}
+
+.contentBlock p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+/* ════════════════════════════════════════ */
+/* HOW-TO LIST                             */
+/* ════════════════════════════════════════ */
+.howToList {
+  padding-left: 1.5rem;
+  counter-reset: howto;
+}
+
+.howToList li {
+  padding: 0.5rem 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  position: relative;
+}
+
+/* ════════════════════════════════════════ */
+/* FORMULA BOX                             */
+/* ════════════════════════════════════════ */
+.formulaBox {
+  background: var(--bg-muted);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  font-family: 'Courier New', monospace;
+  font-size: 1.1rem;
+  color: var(--accent-color);
+  overflow-x: auto;
+}
+
+.formulaLine {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ════════════════════════════════════════ */
+/* STANDARDS TABLE                         */
+/* ════════════════════════════════════════ */
+.tableWrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.standardsTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.standardsTable th,
+.standardsTable td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.standardsTable th {
+  background: var(--bg-muted);
+  color: var(--text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.standardsTable td {
+  color: var(--text-secondary);
+}
+
+.standardsTable tr:hover td {
+  background: var(--bg-highlight);
+}
+
+/* ════════════════════════════════════════ */
+/* FAQ                                     */
+/* ════════════════════════════════════════ */
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.faqItem {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.faqQ {
+  padding: 1rem 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.faqQ::before {
+  content: "▸";
+  transition: transform 0.2s;
+}
+
+.faqItem[open] .faqQ::before {
+  transform: rotate(90deg);
+}
+
+.faqA {
+  padding: 0 1.5rem 1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ════════════════════════════════════════ */
+/* RELATED TOOLS GRID                      */
+/* ════════════════════════════════════════ */
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.relatedCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 1.25rem;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.relatedCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  border-color: var(--accent-color);
+  text-decoration: none;
+}
+
+.relatedEmoji {
+  font-size: 1.8rem;
+}
+
+.relatedTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.relatedDesc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.relatedBadge {
+  display: inline-block;
+  background: var(--bg-highlight);
+  color: var(--accent-color);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.relatedCta {
+  color: var(--accent-color);
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-top: auto;
+}
+
+/* ════════════════════════════════════════════════ */
+/* TABLET BREAKPOINT (768px – 1024px)              */
+/* ════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .pageWrapper {
+    padding: 1.5rem;
+  }
+
+  .pageH1 {
+    font-size: 1.8rem;
+  }
+
+  .relatedGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ════════════════════════════════════════════════ */
+/* MOBILE BREAKPOINT (<768px)                      */
+/* ════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .pageWrapper {
+    padding: 1rem;
+  }
+
+  .pageH1 {
+    font-size: 1.5rem;
+  }
+
+  .contentBlock h2 {
+    font-size: 1.25rem;
+  }
+
+  .formulaBox {
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+  }
+
+  /* Related tools: horizontal scroll carousel */
+  .relatedGrid {
+    display: flex;
+    overflow-x: auto;
+    gap: 1rem;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1rem;
+  }
+
+  .relatedCard {
+    min-width: 260px;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+
+  .standardsTable {
+    font-size: 0.85rem;
+  }
+
+  .standardsTable th,
+  .standardsTable td {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .breadcrumb {
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+  }
+}

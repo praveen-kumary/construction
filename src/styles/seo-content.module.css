@@ -1,0 +1,91 @@
+/* seo-content.module.css
+   Server-rendered below-the-fold content blocks for formula, standards, FAQ, and related tools.
+   Dependencies: calculator page server content. */
+
+.seoContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  margin-top: var(--sp-10);
+  padding-top: var(--sp-8);
+  border-top: 0.5px solid var(--border);
+}
+
+.sectionTitle {
+  font-size: var(--t-16);
+  font-weight: var(--weight-semi);
+  letter-spacing: -0.015em;
+  color: var(--text-1);
+  margin-bottom: var(--sp-4);
+}
+
+.body {
+  font-size: var(--t-13);
+  color: var(--text-2);
+  line-height: 1.7;
+}
+
+.formulaBlock {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--sp-5);
+  font-family: var(--mono);
+  font-size: var(--t-14);
+  color: var(--text-1);
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  border-top: 0.5px solid var(--border);
+}
+
+.faqItem {
+  border-bottom: 0.5px solid var(--border);
+  padding: var(--sp-4) 0;
+}
+
+.faqQuestion {
+  font-size: var(--t-14);
+  font-weight: var(--weight-medium);
+  margin-bottom: var(--sp-2);
+}
+
+.faqAnswer {
+  font-size: var(--t-13);
+  color: var(--text-2);
+  line-height: 1.7;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-3);
+}
+
+.relatedCard {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.relatedName {
+  font-size: var(--t-13);
+  font-weight: var(--weight-medium);
+}
+
+.relatedMeta {
+  font-size: var(--t-12);
+  color: var(--text-2);
+}
+
+@media (max-width: 767px) {
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+}
